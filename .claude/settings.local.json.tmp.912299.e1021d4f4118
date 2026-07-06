@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /root/claude/git/wiki/site/assets/logo-han.svg /root/claude/git/minipc/logo.svg)",
+      "Bash(cp /root/claude/git/wiki/site/assets/logo-w.svg /root/claude/git/minipc/logo-w.svg)",
+      "Bash(cp /root/claude/git/wiki/site/assets/favicon.svg /root/claude/git/minipc/favicon.svg)",
+      "Bash(cp /root/claude/git/wiki/site/assets/wx.jpg /root/claude/git/minipc/wx.jpg)",
+      "Bash(cp /root/claude/git/wiki/site/assets/gzh.jpg /root/claude/git/minipc/gzh.jpg)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}, size: %{size_download} bytes\" http://localhost:8001/index.html)",
+      "Bash(curl -s http://localhost:8001/index.html)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}, size: %{size_download} bytes\\\\n\" http://localhost:8001/index.html)",
+      "Bash(grep -oE '\\(R5-5600H|R5-7640HS|R7-8845HS|\\\\$975|\\\\$1,200|\\\\$1,650|\\\\$2,250|chinabio\\\\.taobao|Taobao\\)')",
+      "Read(//root/.claude/skills/wewrite/**)",
+      "Bash(python3 toolkit/image_gen.py --prompt 'An ultra-thin slim mini PC sitting on a modern minimalist wooden desk, the mini PC is extremely flat and thin like a small notebook, barely 2cm thick, sleek brushed aluminum body with subtle blue LED power indicator, next to a large monitor, ultra-clean cable management, modern bright office workspace with natural daylight, a small plant on the desk, professional product photography, shallow depth of field focusing on the ultra-thin mini PC, dark blue and silver color scheme, modern tech aesthetic, 16:9 aspect ratio, horizontal composition, clean space on the left for text overlay, no text no letters no words, photorealistic, emphasize the extreme thinness and compact form factor' --output /root/claude/git/minipc/hero-product.png --size cover --provider doubao)",
+      "Bash(grep -oE 'A\\\\$\\\\S+')",
+      "Bash(curl -s -o /dev/null -w \"hero-product.png: HTTP %{http_code}, %{size_download} bytes\\\\n\" http://localhost:8001/hero-product.png)",
+      "Bash(grep -oE '\\\\$[0-9]')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8001/index.html)",
+      "Bash(git init *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Initial commit: AIEdge Mini Pro landing page *)"
+    ]
+  }
+}

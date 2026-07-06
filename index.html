@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AIEdge&trade; Mini Pro — AMD Ryzen AI Office Mini PC by HydroSpring. Compact, powerful, pre-installed AI Agents. Four configurations available.">
+<meta name="author" content="Shanghai HydroSpring Biotechnology Co., Ltd.">
+<link rel="icon" href="favicon.svg">
+<title>AIEdge&trade; Mini Pro — AMD Ryzen AI Office Mini PC | HydroSpring</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    background:#0a0e17;
+    color:#e0e6f0;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:#00c2ff;color:#0a0e17}
+
+  /* ===== Typography ===== */
+  h1,h2,h3,h4{font-weight:700;line-height:1.2}
+  h1{font-size:clamp(2.4rem,5vw,3.8rem)}
+  h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+  h3{font-size:1.25rem}
+
+  /* ===== Utility ===== */
+  .container{max-width:1200px;margin:0 auto;padding:0 2rem}
+  .section-padding{padding:5rem 0}
+  .text-gradient{
+    background:linear-gradient(135deg,#00c2ff 0%,#7b2fff 50%,#ff2d78 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .text-center{text-align:center}
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;
+    border-radius:50px;font-weight:600;font-size:.95rem;text-decoration:none;
+    transition:all .3s ease;cursor:pointer;border:none;white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#00c2ff,#7b2fff);
+    color:#fff;box-shadow:0 4px 24px rgba(0,194,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,194,255,.5)}
+  .btn-outline{
+    border:2px solid rgba(255,255,255,.25);color:#fff;background:transparent;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,.08);border-color:#00c2ff}
+
+  /* ===== Navbar ===== */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    background:rgba(10,14,23,.88);border-bottom:1px solid rgba(255,255,255,.06);
+    transition:all .3s ease;
+  }
+  .navbar .container{
+    display:flex;align-items:center;justify-content:space-between;height:70px;
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:.55rem;text-decoration:none;
+  }
+  .nav-logo img{height:30px;width:auto}
+  .nav-logo-text{
+    font-weight:700;font-size:.85rem;color:#b0b8c8;letter-spacing:.02em;
+    border-left:1px solid rgba(255,255,255,.15);padding-left:.65rem;
+  }
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+  .nav-links a{color:#b0b8c8;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .25s}
+  .nav-links a:hover{color:#00c2ff}
+  .nav-cta .btn{padding:.6rem 1.5rem;font-size:.85rem}
+
+  /* Mobile nav */
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{width:26px;height:2px;background:#e0e6f0;border-radius:2px;transition:all .3s}
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    padding-top:70px;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%,rgba(123,47,255,.12) 0%,transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%,rgba(0,194,255,.08) 0%,transparent 50%),
+      radial-gradient(ellipse 50% 40% at 20% 70%,rgba(255,45,120,.06) 0%,transparent 50%);
+  }
+  .hero-grid{position:relative;z-index:1}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1.2rem;
+    border-radius:50px;font-size:.82rem;font-weight:600;color:#00c2ff;
+    border:1px solid rgba(0,194,255,.3);background:rgba(0,194,255,.06);
+    margin-bottom:2rem;animation:fadeInUp .6s ease;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#00c2ff;animation:pulse 2s infinite}
+  .hero h1{margin-bottom:1.2rem;animation:fadeInUp .6s ease .1s both}
+  .hero-subtitle{
+    font-size:clamp(1.05rem,1.6vw,1.2rem);color:#8892a4;max-width:640px;
+    margin-bottom:2.5rem;animation:fadeInUp .6s ease .2s both;
+  }
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeInUp .6s ease .3s both}
+  .hero-visual{
+    position:relative;animation:fadeInUp .6s ease .25s both;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  }
+  .hero-brand{
+    display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#667088;
+  }
+  .hero-brand img{height:22px;width:auto;opacity:.6}
+
+  /* ===== Section Header ===== */
+  .section-header{margin-bottom:3.5rem}
+  .section-tag{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:#00c2ff;margin-bottom:.75rem;
+  }
+  .section-header h2{margin-bottom:1rem}
+  .section-header p{color:#8892a4;max-width:600px;margin:0 auto;font-size:1.05rem}
+
+  /* ===== Overview ===== */
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .overview-text p{color:#b0b8c8;font-size:1.05rem;margin-bottom:1rem}
+  .overview-visual{
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .overview-card{
+    background:linear-gradient(145deg,rgba(30,38,55,.8),rgba(20,26,40,.9));
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;
+    padding:2rem;position:relative;overflow:hidden;
+  }
+  .overview-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(0,194,255,.4),transparent);
+  }
+  .overview-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}
+  .stat-item{
+    text-align:center;padding:1.2rem 1rem;border-radius:12px;
+    background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);
+  }
+  .stat-value{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,#00c2ff,#7b2fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .stat-label{font-size:.78rem;color:#8892a4;margin-top:.2rem;font-weight:500}
+
+  /* ===== Advantages ===== */
+  .advantages-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .adv-card{
+    background:linear-gradient(145deg,rgba(25,33,48,.7),rgba(16,22,35,.85));
+    border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:2rem;
+    position:relative;overflow:hidden;transition:all .35s ease;
+  }
+  .adv-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(0,194,255,.2);
+    box-shadow:0 12px 40px rgba(0,0,0,.4);
+  }
+  .adv-card::after{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(0,194,255,.25),transparent);
+  }
+  .adv-icon{
+    width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:1.2rem;font-size:1.4rem;
+  }
+  .adv-card:nth-child(1) .adv-icon{background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.2);color:#00c2ff}
+  .adv-card:nth-child(2) .adv-icon{background:rgba(123,47,255,.1);border:1px solid rgba(123,47,255,.2);color:#7b2fff}
+  .adv-card:nth-child(3) .adv-icon{background:rgba(255,45,120,.1);border:1px solid rgba(255,45,120,.2);color:#ff2d78}
+  .adv-card:nth-child(4) .adv-icon{background:rgba(0,227,150,.1);border:1px solid rgba(0,227,150,.2);color:#00e396}
+  .adv-num{font-size:.7rem;font-weight:800;letter-spacing:.12em;margin-bottom:.5rem}
+  .adv-card:nth-child(1) .adv-num{color:#00c2ff}
+  .adv-card:nth-child(2) .adv-num{color:#7b2fff}
+  .adv-card:nth-child(3) .adv-num{color:#ff2d78}
+  .adv-card:nth-child(4) .adv-num{color:#00e396}
+  .adv-card h3{color:#fff;margin-bottom:.7rem;font-size:1.15rem}
+  .adv-card p{color:#8892a4;font-size:.92rem;line-height:1.65}
+
+  /* ===== Product Lineup / Pricing ===== */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .product-card{
+    background:linear-gradient(145deg,rgba(25,33,48,.7),rgba(16,22,35,.85));
+    border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:1.8rem 1.5rem;
+    text-align:center;position:relative;overflow:hidden;transition:all .35s ease;
+    display:flex;flex-direction:column;
+  }
+  .product-card:hover{
+    transform:translateY(-4px);border-color:rgba(0,194,255,.2);
+    box-shadow:0 12px 40px rgba(0,0,0,.4);
+  }
+  .product-card.featured{
+    border-color:rgba(123,47,255,.3);
+    box-shadow:0 0 30px rgba(123,47,255,.1);
+  }
+  .product-card.featured::before{
+    content:'Recommended';position:absolute;top:12px;right:-28px;
+    background:linear-gradient(135deg,#00c2ff,#7b2fff);color:#fff;
+    font-size:.65rem;font-weight:700;padding:.2rem 2.2rem;transform:rotate(45deg);
+    letter-spacing:.05em;
+  }
+  .product-chip-label{
+    font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    margin-bottom:.5rem;
+  }
+  .product-card:nth-child(1) .product-chip-label{color:#00e396}
+  .product-card:nth-child(2) .product-chip-label{color:#00c2ff}
+  .product-card:nth-child(3) .product-chip-label{color:#7b2fff}
+  .product-card:nth-child(4) .product-chip-label{color:#ff2d78}
+  .product-name{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+  .product-specs{font-size:.8rem;color:#8892a4;margin-bottom:1rem;line-height:1.5}
+  .product-specs span{color:#b0b8c8;font-weight:600}
+  .product-price{font-size:2rem;font-weight:800;margin-bottom:.15rem;
+    background:linear-gradient(135deg,#00c2ff,#7b2fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .product-price-unit{font-size:.7rem;color:#667088;margin-bottom:1.2rem}
+  .product-desc{font-size:.78rem;color:#8892a4;line-height:1.5;margin-top:auto;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+
+  /* ===== Scenarios ===== */
+  .scenarios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .scenario-card{
+    background:linear-gradient(145deg,rgba(25,33,48,.7),rgba(16,22,35,.85));
+    border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:2rem;
+    text-align:center;transition:all .35s ease;position:relative;overflow:hidden;
+  }
+  .scenario-card:hover{
+    transform:translateY(-4px);border-color:rgba(0,194,255,.15);
+    box-shadow:0 12px 40px rgba(0,0,0,.4);
+  }
+  .scenario-card::after{
+    content:'';position:absolute;bottom:0;left:20%;right:20%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(0,194,255,.2),transparent);
+  }
+  .scenario-icon{font-size:2.2rem;margin-bottom:1rem}
+  .scenario-card h3{color:#fff;margin-bottom:.6rem;font-size:1.05rem}
+  .scenario-card p{color:#8892a4;font-size:.88rem;line-height:1.6}
+
+  /* ===== Company Section ===== */
+  .company-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .company-logo-wrap{
+    display:flex;align-items:center;justify-content:center;
+    padding:2rem;background:rgba(255,255,255,.03);border-radius:20px;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .company-logo-wrap img{max-width:260px;height:auto;filter:brightness(1.1)}
+  .company-text p{color:#b0b8c8;font-size:.98rem;margin-bottom:.8rem;line-height:1.7}
+  .company-text .company-name{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+  .company-text .company-name-cn{font-size:.85rem;color:#667088;margin-bottom:1.2rem}
+
+  /* ===== Specs ===== */
+  .specs-wrapper{
+    background:linear-gradient(145deg,rgba(25,33,48,.7),rgba(16,22,35,.85));
+    border:1px solid rgba(255,255,255,.08);border-radius:22px;
+    overflow:hidden;max-width:900px;margin:0 auto;
+  }
+  .specs-table{width:100%;border-collapse:collapse}
+  .specs-table th,.specs-table td{padding:1.1rem 1.8rem;text-align:left}
+  .specs-table th{
+    width:30%;color:#00c2ff;font-weight:600;font-size:.88rem;
+    background:rgba(0,194,255,.04);border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .specs-table td{
+    color:#b0b8c8;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.04);
+  }
+  .specs-table tr:last-child td,.specs-table tr:last-child th{border-bottom:none}
+  .spec-badge{
+    display:inline-block;padding:.2rem .7rem;border-radius:50px;font-size:.75rem;font-weight:600;
+    background:rgba(0,227,150,.12);color:#00e396;border:1px solid rgba(0,227,150,.2);
+  }
+
+  /* ===== CTA Section ===== */
+  .cta-section{
+    background:linear-gradient(145deg,rgba(25,33,48,.5),rgba(16,22,35,.7));
+    border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .cta-content{text-align:center;max-width:700px;margin:0 auto}
+  .cta-content h2{margin-bottom:1rem}
+  .cta-content p{color:#8892a4;margin-bottom:2rem;font-size:1.05rem}
+
+  /* ===== Contact Section ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+  .contact-info-table{width:100%;border-collapse:collapse}
+  .contact-info-table td{padding:.7rem 0;vertical-align:top}
+  .contact-info-table td:first-child{
+    color:#00c2ff;font-weight:600;font-size:.85rem;white-space:nowrap;padding-right:1.2rem;
+    width:110px;
+  }
+  .contact-info-table td:last-child{color:#b0b8c8;font-size:.9rem}
+  .contact-info-table a{color:#00c2ff;text-decoration:none;transition:color .2s}
+  .contact-info-table a:hover{color:#7b2fff}
+  .qr-grid{display:flex;gap:1.5rem;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+  .qr-item{text-align:center}
+  .qr-item img{width:130px;height:130px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#fff;padding:4px}
+  .qr-item figcaption{font-size:.78rem;color:#8892a4;margin-top:.5rem;line-height:1.4}
+
+  /* ===== Footer ===== */
+  .footer{
+    background:rgba(8,12,20,.95);border-top:1px solid rgba(255,255,255,.06);
+    padding:2.5rem 0;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
+  }
+  .footer-brand{display:flex;align-items:center;gap:.8rem}
+  .footer-brand img{height:28px;width:auto}
+  .footer-copy{font-size:.78rem;color:#667088;margin-top:.5rem}
+  .footer-right{text-align:right}
+  .footer-right .powered{font-size:.78rem;color:#667088;margin-bottom:.3rem}
+  .footer-right .powered span{
+    font-weight:700;background:linear-gradient(135deg,#00c2ff,#7b2fff);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ===== Responsive ===== */
+  @media(max-width:968px){
+    .overview-grid,.company-grid,.contact-grid{grid-template-columns:1fr}
+    .overview-visual{order:-1}
+    .advantages-grid{grid-template-columns:1fr}
+    .product-grid{grid-template-columns:repeat(2,1fr)}
+    .scenarios-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{text-align:center}
+    .hero-subtitle{margin-left:auto;margin-right:auto}
+    .hero-actions{justify-content:center}
+    .footer-grid{grid-template-columns:1fr;text-align:center}
+    .footer-right{text-align:center}
+    .footer-brand{justify-content:center}
+  }
+  @media(max-width:640px){
+    .container{padding:0 1.2rem}
+    .section-padding{padding:3.5rem 0}
+    .product-grid{grid-template-columns:1fr}
+    .scenarios-grid{grid-template-columns:1fr}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{text-align:center;justify-content:center}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .overview-stats{grid-template-columns:1fr 1fr}
+    .specs-table th,.specs-table td{padding:.8rem 1rem}
+    .qr-grid{flex-direction:column;align-items:center}
+  }
+  @media(min-width:969px){
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <img src="logo.svg" alt="AIEdge&trade;">
+      <span class="nav-logo-text">Mini Pro</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#advantages">Advantages</a></li>
+      <li><a href="#scenarios">Scenarios</a></li>
+      <li><a href="#specs">Specs</a></li>
+    </ul>
+    <div class="nav-cta"><a href="#contact" class="btn btn-primary">Contact Us</a></div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="container" style="position:relative;z-index:1;width:100%">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="dot"></span> AIEdge&trade; Mini Pro — AMD Ryzen Inside</div>
+        <h1>AIEdge&trade;<br><span class="text-gradient">Mini Pro</span></h1>
+        <p class="hero-subtitle">
+          The AIEdge&trade; Mini Pro — packs AMD Ryzen power, genuine Windows 11, and pre-installed AI Agents
+          into an ultra-slim body. Four configurations — one name to remember.
+          Empower your team with customized AI workflows in a tiny footprint.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            View Products
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Contact Us
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(0,194,255,.08)">
+          <img src="hero-product.png" alt="AIEdge&trade; Mini Pro — AMD Ryzen AI Office Mini PC" style="width:100%;max-width:520px;height:auto;display:block;border-radius:20px">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(10,14,23,.9));padding:1.5rem 1.2rem .8rem">
+            <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00c2ff;margin-bottom:.25rem">AIEdge&trade; Mini Pro</div>
+            <div style="font-size:.75rem;color:#b0b8c8">R5-5600H ~ R7-8845HS · Zen3 ~ Zen4 · AI-Ready</div>
+          </div>
+        </div>
+        <div class="hero-brand">
+          <img src="logo.svg" alt="AIEdge&trade;"> by HydroSpring Technology
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Product Overview ===== -->
+<section class="section-padding" id="overview">
+  <div class="container">
+    <div class="overview-grid reveal">
+      <div class="overview-text">
+        <div class="section-tag">Product Overview</div>
+        <h2>Redefining <span class="text-gradient">Office Computing</span></h2>
+        <p>
+          Say goodbye to bulky, laggy, and inefficient traditional desktops. The AIEdge&trade; Mini Pro series
+          balances robust performance, smart AI capabilities and ultra-compact design. From the efficient Essential
+          to the flagship Ultra, we offer the right horsepower for every workflow.
+        </p>
+        <p>
+          Every model comes pre-loaded with genuine Windows 11 and integrated AI Agents, supporting one-click
+          personalized AI workflow deployment with zero complicated setup. Featuring a mountable mini body,
+          it saves massive desk space and serves as the perfect upgrade for modern smart offices.
+        </p>
+        <div class="overview-stats">
+          <div class="stat-item"><div class="stat-value">Up to 8C/16T</div><div class="stat-label">Core / Thread</div></div>
+          <div class="stat-item"><div class="stat-value">5.1 GHz</div><div class="stat-label">Max Boost Clock</div></div>
+          <div class="stat-item"><div class="stat-value">4nm~7nm</div><div class="stat-label">Advanced Process</div></div>
+          <div class="stat-item"><div class="stat-value">4 SKUs</div><div class="stat-label">For Every Need</div></div>
+        </div>
+      </div>
+      <div class="overview-visual">
+        <div class="overview-card">
+          <div style="display:flex;flex-direction:column;gap:.8rem">
+            <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:rgba(0,194,255,.06);border-radius:10px;border:1px solid rgba(0,194,255,.12)">
+              <span style="font-size:1.4rem">⚡</span>
+              <div><div style="font-weight:700;color:#fff;font-size:.9rem">AMD Ryzen Platform</div><div style="font-size:.75rem;color:#8892a4">R5 to R7 · Zen3 to Zen4</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:rgba(123,47,255,.06);border-radius:10px;border:1px solid rgba(123,47,255,.12)">
+              <span style="font-size:1.4rem">🤖</span>
+              <div><div style="font-weight:700;color:#fff;font-size:.9rem">AI Agents Built-in</div><div style="font-size:.75rem;color:#8892a4">Custom AI workflow deployment</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:rgba(0,227,150,.06);border-radius:10px;border:1px solid rgba(0,227,150,.12)">
+              <span style="font-size:1.4rem">🪟</span>
+              <div><div style="font-weight:700;color:#fff;font-size:.9rem">Windows 11 Genuine</div><div style="font-size:.75rem;color:#8892a4">Plug-and-play out of the box</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:rgba(255,45,120,.06);border-radius:10px;border:1px solid rgba(255,45,120,.12)">
+              <span style="font-size:1.4rem">📐</span>
+              <div><div style="font-weight:700;color:#fff;font-size:.9rem">Ultra-Compact</div><div style="font-size:.75rem;color:#8892a4">Monitor-mountable, space-saving</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Product Lineup ===== -->
+<section class="section-padding" id="products" style="background:rgba(255,255,255,.01)">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">Product Lineup</div>
+      <h2>Choose Your <span class="text-gradient">Mini Pro</span></h2>
+      <p>All models feature AMD Ryzen processors, pre-installed Windows 11 and AI Agents. One name, four configurations — pick the one that fits your workflow.</p>
+    </div>
+    <div class="product-grid">
+      <!-- SKU 1: Mini Pro Essential -->
+      <div class="product-card reveal">
+        <div class="product-chip-label">Essential</div>
+        <div class="product-name">Mini Pro</div>
+        <div class="product-specs">
+          <span>R5-5600H</span> · 8GB + 256GB<br>
+          6C/12T · 4.2GHz Boost<br>Zen3 · 7nm
+        </div>
+        <div class="product-price">A$975</div>
+        <div class="product-price-unit">per unit</div>
+        <div class="product-desc">Light Office Use<br>Win11 + AI Agents<br>Ideal for individual users</div>
+      </div>
+      <!-- SKU 2: Mini Pro (Recommended) -->
+      <div class="product-card featured reveal">
+        <div class="product-chip-label">★ Recommended</div>
+        <div class="product-name">Mini Pro</div>
+        <div class="product-specs">
+          <span>R5-5600H</span> · 16GB + 512GB<br>
+          6C/12T · 4.2GHz Boost<br>Zen3 · 7nm
+        </div>
+        <div class="product-price">A$1,200</div>
+        <div class="product-price-unit">per unit</div>
+        <div class="product-desc">High Performance Office<br>Win11 + AI Agents<br>Best value for professional use</div>
+      </div>
+      <!-- SKU 3: Mini Pro+ -->
+      <div class="product-card reveal">
+        <div class="product-chip-label">Pro+</div>
+        <div class="product-name">Mini Pro<span style="background:linear-gradient(135deg,#7b2fff,#ff2d78);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">+</span></div>
+        <div class="product-specs">
+          <span>R5-7640HS</span> · 16GB + 512GB<br>
+          6C/12T · 5.0GHz Boost<br>Zen4 · 4nm
+        </div>
+        <div class="product-price">A$1,650</div>
+        <div class="product-price-unit">per unit</div>
+        <div class="product-desc">Ultra High Performance<br>Win11 + AI Agents<br>For demanding multitasking</div>
+      </div>
+      <!-- SKU 4: Mini Pro Ultra -->
+      <div class="product-card reveal">
+        <div class="product-chip-label">Ultra</div>
+        <div class="product-name">Mini Pro<span style="background:linear-gradient(135deg,#ff2d78,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Ultra</span></div>
+        <div class="product-specs">
+          <span>R7-8845HS</span> · 16GB + 512GB<br>
+          8C/16T · 5.1GHz Boost<br>Zen4 · 4nm
+        </div>
+        <div class="product-price">A$2,250</div>
+        <div class="product-price-unit">per unit</div>
+        <div class="product-desc">Next-Gen Processor<br>Win11 + AI Agents<br>Ultimate power for creators</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Core Advantages ===== -->
+<section class="section-padding" id="advantages">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">Core Advantages</div>
+      <h2>Why Choose <span class="text-gradient">AIEdge&trade; Mini Pro</span></h2>
+      <p>Four pillars that make this the smartest choice for modern office computing</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="adv-card reveal">
+        <div class="adv-num">01</div>
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>AMD Ryzen Series — Power That Scales</h3>
+        <p>
+          From the efficient R5-5600H (Zen3, 7nm, 6C/12T) to the flagship R7-8845HS (Zen4, 4nm, 8C/16T),
+          our AMD Ryzen lineup scales with your needs. Whether it's document processing, multi-tab browsing,
+          data analysis, or lightweight creative work — every model delivers smooth, stutter-free performance
+          with excellent power efficiency for long-hour stable operation.
+        </p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">02</div>
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Windows 11 — Stable &amp; User-Friendly</h3>
+        <p>
+          Genuine Windows 11 64-bit out of the box — smooth operation, wide software &amp; peripheral
+          compatibility, and timely security updates. Smart task scheduling, multi-window split screen,
+          ultra-fast boot and instant software launch. No driver installation or system debugging required.
+          True plug-and-play that lowers deployment costs for individuals and enterprises alike.
+        </p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">03</div>
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </div>
+        <h3>AI Agents Built-in — Custom AI Workflow</h3>
+        <p>
+          Our core differentiator: every AIEdge&trade; Mini Pro comes pre-configured with full-featured AI Agents —
+          no manual download or complex setup required. Build exclusive AI workflows to automate repetitive
+          tasks: document summarization, copywriting, data sorting, form filling, meeting minutes generation
+          and content proofreading. Dramatically boosts personal and team office efficiency.
+        </p>
+        <div style="margin-top:1.2rem;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)">
+          <img src="ai-workflow.png" alt="AI Agent Workflow" style="width:100%;height:auto;display:block">
+        </div>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-num">04</div>
+        <div class="adv-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </div>
+        <h3>Ultra-Compact &amp; Monitor-Mountable</h3>
+        <p>
+          Ultra-slim mini body abandons the bulky design of traditional desktop towers. Mount it directly
+          on the back of any monitor for a clean, integrated desktop layout. Low power consumption and
+          near-silent operation even during long working hours. Ideal for offices, home workspaces and
+          compact studios — exquisite appearance, energy efficiency and high stability in one tiny package.
+        </p>
+        <div style="margin-top:1.2rem;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)">
+          <img src="vesa-mount.png" alt="VESA Monitor Mount" style="width:100%;height:auto;display:block">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Application Scenarios ===== -->
+<section class="section-padding" id="scenarios">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">Application Scenarios</div>
+      <h2>Built for <span class="text-gradient">Every Workspace</span></h2>
+      <p>From enterprise deployments to personal studios, AIEdge&trade; Mini Pro adapts seamlessly</p>
+    </div>
+    <div class="scenarios-grid">
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">🏢</div>
+        <h3>Enterprise Office</h3>
+        <p>Administration, finance, HR and customer service — stable multi-software operation with AI-assisted team collaboration for daily productivity.</p>
+      </div>
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">🏠</div>
+        <h3>Home Remote Office</h3>
+        <p>Remote work, online meetings, daily study and office tasks — space-saving design that fits perfectly in any home environment.</p>
+      </div>
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">🎨</div>
+        <h3>Lightweight Creation</h3>
+        <p>Image retouching, short video editing, copywriting and basic design rendering — creative freedom without a bulky workstation.</p>
+      </div>
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">🤖</div>
+        <h3>AI Smart Office</h3>
+        <p>Personal and team AI workflow construction, batch content processing and intelligent data analysis — unlock the future of work today.</p>
+      </div>
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">📐</div>
+        <h3>Compact Workspace</h3>
+        <p>Perfect for small workstations and minimalist studio decoration — hidden VESA mount keeps your desk clean and professional.</p>
+      </div>
+      <div class="scenario-card reveal">
+        <div class="scenario-icon">🔒</div>
+        <h3>Secure &amp; Stable</h3>
+        <p>Genuine Windows 11 with timely updates, low power draw and near-silent operation — built for 24/7 reliability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About the Company ===== -->
+<section class="section-padding" id="company" style="background:rgba(255,255,255,.01)">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">About the Company</div>
+      <h2>Powered by <span class="text-gradient">HydroSpring</span></h2>
+    </div>
+    <div class="company-grid reveal">
+      <div class="company-logo-wrap">
+        <img src="logo.svg" alt="AIEdge&trade; — HydroSpring Technology">
+      </div>
+      <div class="company-text">
+        <div class="company-name">Shanghai HydroSpring Biotechnology Co., Ltd.</div>
+        <div class="company-name-cn">上海氢春生物科技有限公司</div>
+        <p>
+          Founded in 2026 and headquartered in Shanghai, HydroSpring's <strong>Intelligent Hardware Division</strong>
+          focuses on micro edge AI agent servers and high-performance AI office computers. We are dedicated to
+          running cutting-edge AI agent frameworks — including OpenClaw, Hermes Agent, and Claude Code — on
+          local, low-power, ultra-quiet, miniaturized hardware.
+        </p>
+        <p>
+          Unlike solutions that depend on cloud SaaS subscriptions or expensive GPU workstations,
+          HydroSpring's AIEdge&trade; series empowers every user with their own <strong>24/7 online AI agent team</strong>
+          — plug and play, silent operation, never "off duty." The AIEdge&trade; Mini Pro is our latest
+          high-performance lineup, combining desktop-class AMD Ryzen computing with built-in AI agents across
+          four configurations for every budget and workload.
+        </p>
+        <p style="font-style:italic;color:#00c2ff;font-weight:600;">
+          "We don't build large models — we make large models accessible."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Specs ===== -->
+<section class="section-padding" id="specs">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">Technical Specifications</div>
+      <h2>Platform <span class="text-gradient">Specs Summary</span></h2>
+    </div>
+    <div class="specs-wrapper reveal">
+      <table class="specs-table">
+        <tr><th>Processor Options</th><td>AMD Ryzen™ R5-5600H · R5-7640HS · R7-8845HS <span class="spec-badge">4 SKUs</span></td></tr>
+        <tr><th>Architecture</th><td>Zen3 (7nm) ~ Zen4 (4nm) · TSMC Advanced Process</td></tr>
+        <tr><th>Core / Thread</th><td>6C/12T ~ 8C/16T</td></tr>
+        <tr><th>Max Boost Clock</th><td>4.2GHz ~ 5.1GHz (by model)</td></tr>
+        <tr><th>Memory</th><td>8GB or 16GB (by configuration)</td></tr>
+        <tr><th>Storage</th><td>256GB or 512GB (by configuration)</td></tr>
+        <tr><th>Operating System</th><td>Genuine Windows 11 64-bit <span class="spec-badge">Pre-installed</span></td></tr>
+        <tr><th>AI Configuration</th><td>Pre-installed AI Agents · Custom AI workflow support</td></tr>
+        <tr><th>Body Design</th><td>Ultra-compact · Monitor mountable (VESA) · Low noise</td></tr>
+        <tr><th>Power</th><td>Low power consumption · Energy-efficient 24/7 operation</td></tr>
+        <tr><th>Core Strengths</th><td>Full-scenario office · AI empowerment · Space-saving · High compatibility · Energy-saving &amp; stable</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="section-padding cta-section" id="cta">
+  <div class="container">
+    <div class="cta-content reveal">
+      <h2>Ready to Upgrade Your <span class="text-gradient">Office Experience?</span></h2>
+      <p>
+        No compromise on performance, smarter office experience. The AIEdge&trade; Mini Pro
+        redefines high-efficiency lightweight office with powerful AMD Ryzen hardware and intelligent AI computing.
+        From Essential to Ultra — find the perfect fit for your team.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section-padding" id="contact">
+  <div class="container">
+    <div class="section-header text-center reveal">
+      <div class="section-tag">Contact Us</div>
+      <h2>Get in <span class="text-gradient">Touch</span></h2>
+      <p>Interested in a quote or demo? Reach out — we'll help you choose the right configuration.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <table class="contact-info-table">
+          <tr>
+            <td>📍 Address</td>
+            <td>No. 103 Caobao Road, Xuhui District, Shanghai, China</td>
+          </tr>
+          <tr>
+            <td>📧 Business</td>
+            <td><a href="mailto:info@hybio.tech">info@hybio.tech</a></td>
+          </tr>
+          <tr>
+            <td>🎧 Tech Support</td>
+            <td><a href="mailto:info@hybio.tech">info@hybio.tech</a> / (+86) 17501629068 (WeChat)</td>
+          </tr>
+          <tr>
+            <td>📞 Phone</td>
+            <td><a href="tel:+8617501621170">(+86) 17501621170</a></td>
+          </tr>
+          <tr>
+            <td>🌐 Website</td>
+            <td><a href="https://www.hybio.tech" target="_blank" rel="noopener">www.hybio.tech</a></td>
+          </tr>
+        </table>
+      </div>
+      <div class="qr-grid">
+        <figure class="qr-item">
+          <img src="wx.jpg" alt="WeChat Tech Support">
+          <figcaption>💬 Tech Support on WeChat<br>Join our user community</figcaption>
+        </figure>
+        <figure class="qr-item">
+          <img src="gzh.jpg" alt="Official Account">
+          <figcaption>📢 Official Account<br>Follow for latest updates</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.svg" alt="AIEdge&trade;">
+          <span style="color:#8892a4;font-size:.82rem;">HydroSpring Intelligent Hardware</span>
+        </div>
+        <div class="footer-copy">
+          &copy; 2026 Shanghai HydroSpring Biotechnology Co., Ltd. All rights reserved.<br>
+          AIEdge&trade; Mini Pro — AMD Ryzen AI Office Mini PC — Compact Size, Powerful Performance.
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="powered">Powered by <span>AMD Ryzen</span> + <span>AI Agents</span></div>
+        <div style="font-size:.75rem;color:#667088">
+          <a href="https://www.hybio.tech" target="_blank" rel="noopener" style="color:#667088;text-decoration:none;">hybio.tech</a> ·
+          <a href="mailto:info@hybio.tech" style="color:#667088;text-decoration:none;">info@hybio.tech</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Scripts ===== -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') })
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,.5)' : 'none'
+  })
+
+  document.querySelector('.hamburger').addEventListener('click', function(){
+    const links = document.querySelector('.nav-links')
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex'
+    if(links.style.display === 'flex'){
+      links.style.position = 'absolute'
+      links.style.top = '70px'
+      links.style.left = '0'
+      links.style.right = '0'
+      links.style.flexDirection = 'column'
+      links.style.background = 'rgba(10,14,23,.98)'
+      links.style.padding = '1.5rem 2rem'
+      links.style.gap = '1.2rem'
+      links.style.borderBottom = '1px solid rgba(255,255,255,.08)'
+    }
+  })
+</script>
+</body>
+</html>
